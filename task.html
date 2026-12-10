@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>タスク管理アプリ | 田村 飛鳥 ポートフォリオ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap nav"><a class="back" href="index.html">← トップへ戻る</a></div>
+<header class="hero"><div class="wrap">
+  <h1>タスク管理アプリ</h1>
+  <p class="lead">大学のサイト・メール・カレンダーに散らばった課題や締切を、<em>毎朝AIが集めて1つのアプリにまとめる</em>、自分用のWebアプリです。</p>
+  <p class="sup">スマホのホーム画面から開いて使っています。画面の中身は見本のデータです（ノートの画面は、実際のデータです）。</p>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <h2>1. 画面とできること<small>画像を押すと拡大します。</small></h2>
+    <div class="feats">
+      <div class="feat"><button type="button" class="zoom" aria-label="課題の画面を拡大"><img src="img/task_kadai.jpg" alt="課題の画面。締切が近い順に並び、残りの日数が出る（見本のデータ）"></button>
+        <div><b>課題</b><p>学校・就活・その他の締切を近い順に並べ、残りの日数を色で知らせます。「自作解答✓／×」は、自分の解答をアップロードしたかどうかの印です。</p></div></div>
+      <div class="feat"><button type="button" class="zoom" aria-label="学校の課題を開いた画面を拡大"><img src="img/task_gakko.jpg" alt="学校の課題を開いた画面。AIの解答のボタン、問題用紙、自分の解答の確認の結果が並ぶ（見本のデータ）"></button>
+        <div><b>学校の課題</b><p>自分の解答をアップロードすると、AIが講義資料・問題文と照らして間違いを見つけ、知らせます（画像では、問3の固有値の符号の誤りを指摘しています）。課題を開くとAIの解説をワンタップで見られ、問題用紙のダウンロードと、提出したかどうかの記録・確認もここでできます。</p></div></div>
+      <div class="feat"><button type="button" class="zoom" aria-label="予定の画面を拡大"><img src="img/task_yotei.jpg" alt="予定の画面。重なっている予定が日ごとにまとまる（見本のデータ）"></button>
+        <div><b>予定</b><p>Googleカレンダーの予定が重なっていると知らせ、どちらを優先するかをAIに相談できます。メールの中から予定を見つけて、カレンダーに入れることもできます。</p></div></div>
+      <div class="feat"><button type="button" class="zoom" aria-label="通知の画面を拡大"><img src="img/task_tsuchi.jpg" alt="通知の画面。大事なお知らせとそれ以外に分かれる（見本のデータ）"></button>
+        <div><b>通知</b><p>大学のポータルサイト・授業のサイト・大学のメールに届いた新しいお知らせを、大事なものとそうでないものに分けて並べます。</p></div></div>
+      <div class="feat"><button type="button" class="zoom" aria-label="やることの画面を拡大"><img src="img/task_todo.jpg" alt="やること（ToDo）と買い物の画面（見本のデータ）"></button>
+        <div><b>やること（ToDo）</b><p>日時の決まっていないやることと買い物を書いておけます。行を開いて「カレンダーに入れる」を押すと、空いている時間の候補が出ます。</p></div></div>
+      <div class="feat"><button type="button" class="zoom" aria-label="ノートの画面を拡大"><img src="img/task_note.jpg" alt="ノートの画面。進めているプロジェクトが並び、1つを開くと進み具合と関係するページが出る（実際のデータ）"></button>
+        <div><b>ノート（実際のデータ）</b><p>並行して進めているプロジェクト（ゲーム作り・ドライブ・手書きフォントなど）ごとに、進み具合のまとめと関係するページへのリンクを置いています。作業のたびにAIが進み具合を書き足すので、どこまで進んだかをここで確かめられます。</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. きっかけ</h2>
+    <p>課題や締切を確かめるために、大学のポータルサイト、授業のサイト、メール、カレンダーを毎日見て回っていました。どこに課題が出ているかを探すのにも時間がかかっていました。</p>
+  </section>
+
+  <section>
+    <h2>3. 仕組み</h2>
+    <ol class="flow">
+      <li><b>毎朝7時30分</b><span>AI（Claude）の定期実行が始まります。</span></li>
+      <li><b>集める</b><span>大学のサイトと大学のメールは、自作のPythonのプログラムで読み取ります。失敗したら3回までやり直し、それでも取れなければ「新着なし」ではなく「取れなかった」と知らせます。GoogleカレンダーとGmailは、AIの外部連携（MCP）で読みます。</span></li>
+      <li><b>見分ける</b><span>読み取りはプログラム、大事かどうかの判断はAIと役割を分けています。AIが締切・大事なお知らせ・予定の候補を見分けて、アプリのデータに書き込みます。</span></li>
+      <li><b>見る</b><span>スマホでアプリを開くと、結果が並んでいます。</span></li>
+    </ol>
+    <p class="note">急ぐときは、アプリの「今すぐ処理」ボタンで同じ処理をその場で動かせます。ボタンからの依頼は、Cloudflare Workers（小さなプログラムを置けるサービス）を通してAIの処理に渡しています。</p>
+  </section>
+
+  <section>
+    <h2>4. 結果と数字</h2>
+    <div class="nums">
+      <div class="num"><b>1日約30分を節約</b><span>課題や締切を探して回らなくても、アプリを開けば済むように<span class="nw">（1か月で10時間以上）</span></span></div>
+      <div class="num"><b>160回以上</b><span>作り始めてから約2か月の、機能の追加・改善の回数（変更の記録から数えました）</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. 使った技術</h2>
+    <p>Claude Code（開発）／Claude（AI）／Python／HTML・JavaScript（画面）／Cloudflare Workers／GoogleカレンダーとGmailのMCP連携／claude.ai のページ公開とデータ保存の機能（Artifact）</p>
+  </section>
+</main>
+<div class="wrap nav"><a class="back" href="index.html">← トップへ戻る</a></div>
+<footer></footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>ドライブコース作成ツール | 田村 飛鳥 ポートフォリオ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap nav"><a class="back" href="index.html">← トップへ戻る</a></div>
+<header class="hero"><div class="wrap">
+  <h1>ドライブコース作成ツール</h1>
+  <p class="lead">出発地点・使える時間・大まかな方向から、<em>カーブの多い峠道を選んでコースを組み</em>、地図と、Googleマップのナビを開くボタンのついたページにまとめるツールです。</p>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <h2>1. 画面とできること<small>画像を押すと拡大します。</small></h2>
+    <ul class="pts">
+      <li>高速道路は、頼んだとき以外は使わず、一般道だけでコースを作ります。</li>
+      <li>途中の立ち寄り先の候補を「見る・遊ぶ」「ごはん」「おやつ」に分けて出し、選んだ場所だけを道でつなぎます。</li>
+      <li>道ごとに、カーブの多さ・信号と交差点の数・上り下り・車線の数・交通量を調べ、点数を付けて比べます。</li>
+      <li>走る前・走っている間・走った後の3つの画面に分かれ、Googleマップのナビをボタン1つで開けます。</li>
+      <li>走った道を「また走りたい・普通・いまいち」で評価して記録し、次のコースでは「また走りたい」の道を優先して、「いまいち」の道を外します。</li>
+      <li>コースのページの「新しいコースを作る」から、スマホでAIにコース作りを頼めます。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. きっかけ</h2>
+    <p>ドライブに行きたいのに、毎回コースを考えるのが面倒でした。地図を見ながら道を選んでも、信号や交差点がどれだけあるかまでは分かりませんでした。</p>
+  </section>
+
+  <section>
+    <h2>3. 仕組み</h2>
+    <ol class="flow">
+      <li><b>頼む</b><span>時間・方向・出発地点を伝えると、AI（Claude）が峠道と立ち寄り先の候補を出します。</span></li>
+      <li><b>点数を付ける</b><span>自作のPythonのプログラムが、地図のデータ（OpenStreetMap）・標高・国の交通量調査から、候補の道ごとに点数を付けます。点数は、カーブの多さと峠を重く加点し、信号と交差点を重く減点する式です。</span></li>
+      <li><b>つなぐ</b><span>経路探索エンジン（Valhalla）で点数の高い道をつなぎ、地図つきのページにします。</span></li>
+      <li><b>次に生かす</b><span>走った後の評価を記録し、次のコースの道選びに使います。</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>4. 結果と数字</h2>
+    <div class="nums">
+      <div class="num"><b>1回約1時間を節約</b><span>自分で地図を見て考えていたコース作りを、AIに頼めるように。信号や交差点の数まで比べて選べるようになりました</span></div>
+      <div class="num"><b>277.83km</b><span>実際に走ったコース。運転約8時間20分、立ち寄り先2か所</span></div>
+    </div>
+        <h3>走った道の比較</h3>
+    <p>走った5本のうち、山伏峠は評価が後から付いたので、それより前に比べた4本のカーブと信号の数を並べました。</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>道</th><th>評価</th><th>長さ</th><th>カーブ<br><small>1kmあたりに曲がる角度の合計</small></th><th>信号<br><small>10kmあたり</small></th></tr></thead>
+      <tbody>
+        <tr><td>鶴峠</td><td>また走りたい</td><td>約19km</td><td>595度</td><td>0</td></tr>
+        <tr><td>大垂水峠</td><td>普通</td><td>約5km</td><td>560度</td><td>0</td></tr>
+        <tr><td>奥多摩湖沿い</td><td>普通</td><td>約6.5km</td><td>444度</td><td>1.5</td></tr>
+        <tr><td>定峰峠</td><td>普通</td><td>約30km</td><td>412度</td><td>5.3</td></tr>
+      </tbody>
+    </table></div>
+    <p>鶴峠は、カーブがいちばん多く、信号の無い道が約19km続きます（上りの合計は906m、最高地点は標高871m）。評価した道はまだ5本なので、カーブの多さと信号の無さが好みの理由かどうかは、次のコースで確かめます。</p>
+  </section>
+
+  <section>
+    <h2>5. 使った技術</h2>
+    <p>Python（道の点数を計算するプログラム）／Valhalla（無料で使える経路探索エンジン）／OpenStreetMap（地図のデータ）／<span class="nw">Open-Meteo</span>（標高のデータ）／国土交通省 道路交通センサス（交通量の調査）／Claude（AI）／Googleマップ（ナビ）</p>
+  </section>
+</main>
+<div class="wrap nav"><a class="back" href="index.html">← トップへ戻る</a></div>
+<footer></footer>
+<script src="script.js"></script>
+</body>
+</html>
